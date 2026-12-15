@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { headers } from "next/headers";
 import { ThemeProvider } from "@icco/react-common/ThemeProvider";
 import { WebVitals } from "@icco/react-common/WebVitals";
 
@@ -45,11 +46,12 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html
       lang="en"
@@ -57,7 +59,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="antialiased font-sans bg-base-100 text-base-content">
-        <ThemeProvider>
+        <ThemeProvider nonce={nonce}>
           <WebVitals analyticsPath="/analytics/timeclimbers" />
           {children}
         </ThemeProvider>
