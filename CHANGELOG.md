@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/icco/timeclimbers.com/compare/v1.0.0...v1.0.1) (2027-01-02)
+
+### Miscellaneous Chores
+
+* **deps:** bump minimatch from 11.0.23 to 11.0.31 ([#135](https://github.com/icco/timeclimbers.com/issues/135)) ([1902dd6](https://github.com/icco/timeclimbers.com/commit/1902dd698289b73dcc4f4687b5ec254e4c34ded2))
+
 ## 1.0.0 (2026-12-28)
 
 ### Features
